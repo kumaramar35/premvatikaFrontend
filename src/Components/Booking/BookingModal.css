@@ -1,40 +1,19 @@
-/* ===== OVERLAY GLASS ===== */
+/* ================= OVERLAY ================= */
 .booking-overlay {
   position: fixed;
   inset: 0;
   background: rgba(15, 15, 15, 0.55);
   backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 16px;
   z-index: 9999;
-  
 }
 
-/* ===== BOOKING MODAL SCROLLBAR HIDE ===== */
-
-
-/* Chrome, Edge, Safari */
-.booking-modal::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-}
-
-/* Firefox */
+/* ================= MODAL ================= */
 .booking-modal {
-  scrollbar-width: none;
-}
-
-/* Old Edge / IE */
-.booking-modal {
-  -ms-overflow-style: none;
-}
-
-
-/* ===== MODAL GLASS CARD ===== */
-.booking-modal {
+  position: relative;
   width: 100%;
   max-width: 900px;
   max-height: 95vh;
@@ -42,7 +21,6 @@
 
   background: rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
 
   border-radius: 22px;
   padding: 24px;
@@ -50,22 +28,17 @@
 
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.25);
-
-  animation: fadeUp 0.45s ease;
 }
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+/* Hide scrollbar */
+.booking-modal::-webkit-scrollbar {
+  display: none;
+}
+.booking-modal {
+  scrollbar-width: none;
 }
 
-/* ===== CLOSE BTN ===== */
+/* ================= CLOSE ================= */
 .close-btn {
   position: absolute;
   top: 14px;
@@ -77,15 +50,15 @@
   cursor: pointer;
 }
 
-/* ===== TITLE ===== */
+/* ================= TITLE ================= */
 .modal-title {
   text-align: center;
-  font-size: clamp(22px, 4vw, 30px);
+  font-size: 28px;
   font-weight: 700;
   margin-bottom: 22px;
 }
 
-/* ===== ROOM PREVIEW ===== */
+/* ================= ROOM PREVIEW ================= */
 .room-preview {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
@@ -93,29 +66,27 @@
   margin-bottom: 22px;
 }
 
-/* IMAGE */
 .room-preview img {
   width: 100%;
-  height: clamp(200px, 30vw, 260px);
+  height: 240px;
   object-fit: cover;
   border-radius: 18px;
 }
 
-/* DETAILS */
-.room-details{
-  padding: 45px 0px 45px 0px;
-  color:rgb(33, 26, 13);
+.room-details {
+  padding: 40px 20px;
   text-align: center;
-  background-color: #80777779;
+  background: rgba(0, 0, 0, 0.25);
   border-radius: 20px;
 }
+
 .room-details h3 {
-  font-size: clamp(18px, 3vw, 24px);
+  font-size: 22px;
   margin-bottom: 6px;
 }
 
 .price {
-  font-size: clamp(18px, 3vw, 22px);
+  font-size: 22px;
   font-weight: 600;
   color: #ffd28a;
 }
@@ -125,19 +96,7 @@
   opacity: 0.8;
 }
 
-/* LIST */
-.room-details ul {
-  margin-top: 12px;
-  padding-left: 18px;
-}
-
-.room-details li {
-  font-size: 14px;
-  margin-bottom: 6px;
-  opacity: 0.9;
-}
-
-/* ===== FORM ===== */
+/* ================= FORM ================= */
 .booking-form {
   display: flex;
   flex-direction: column;
@@ -150,7 +109,7 @@
   gap: 12px;
 }
 
-/* INPUTS */
+/* ================= INPUTS ================= */
 .booking-form input,
 .booking-form select,
 .booking-form textarea {
@@ -166,17 +125,87 @@
   font-size: 14px;
 }
 
+.booking-form select option {
+  color: #111;
+  background: #fff;
+}
+
 .booking-form input::placeholder,
 .booking-form textarea::placeholder {
   color: rgba(255, 255, 255, 0.75);
 }
 
-.booking-form textarea {
-  resize: none;
-  height: 90px;
+/* ================= DATE ROW FIX ================= */
+.date-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  position: relative; /* Contain absolutely positioned calendar */
 }
 
-/* ===== FINAL BOOKING BUTTON ===== */
+/* Datepicker input specific styling */
+.datepicker-input {
+  width: 100%;
+}
+
+.react-datepicker-wrapper {
+  width: 100%;
+}
+
+.react-datepicker__input-container {
+  width: 100%;
+}
+
+.react-datepicker__input-container input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+/* Remove blue outline */
+.react-datepicker__input-container input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 210, 138, 0.4);
+}
+
+/* ================= CALENDAR STYLE ================= */
+.react-datepicker {
+  background: rgba(25, 25, 25, 0.95);
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+}
+
+.react-datepicker__day-name,
+.react-datepicker__day,
+.react-datepicker__current-month {
+  color: white;
+}
+
+.react-datepicker__day:hover {
+  background: #ffd28a;
+  color: #111;
+}
+
+.react-datepicker__day--selected {
+  background: #ffd28a !important;
+  color: #111 !important;
+}
+
+/* Booked dates */
+.blocked-day {
+  background: #ff4d4f !important;
+  color: white !important;
+  border-radius: 50%;
+}
+
+/* ================= BUTTON ================= */
 .final-booking-btn {
   margin-top: 18px;
   padding: 16px;
@@ -197,29 +226,234 @@
   box-shadow: 0 12px 30px rgba(255, 210, 138, 0.45);
 }
 
-/* ===== MOBILE FIX ===== */
+/* ================= MOBILE ================= */
 @media (max-width: 768px) {
   .room-preview {
     grid-template-columns: 1fr;
   }
 
-  .input-group {
+  .input-group,
+  .date-row {
     grid-template-columns: 1fr;
-  }
-
-  .booking-modal {
-    padding: 18px;
   }
 }
 
-/* ===== SMALL MOBILE ===== */
-@media (max-width: 420px) {
-  .modal-title {
-    font-size: 20px;
-  }
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
 
-  .final-booking-btn {
-    font-size: 15px;
-    padding: 14px;
+.confirm-box {
+  background: #fff;
+  width: 380px;
+  max-width: 90%;
+  padding: 25px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.confirm-box h3 {
+  margin-bottom: 15px;
+}
+
+.confirm-box p {
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.confirm-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.cancel-btn {
+  flex: 1;
+  padding: 10px;
+  background: #ccc;
+  border: none;
+  cursor: pointer;
+}
+
+.confirm-btn {
+  flex: 1;
+  padding: 10px;
+  background: #cfa670;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+
+/* ================= PREMIUM CONFIRM MODAL ================= */
+
+.premium-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.premium-confirm-box {
+  background: linear-gradient(145deg, #2b2b2b, #3a3a3a);
+  padding: 40px;
+  width: 420px;
+  border-radius: 15px;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  animation: fadeInScale 0.3s ease forwards;
+}
+
+.premium-confirm-box h3 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: #cfa670;
+}
+
+.premium-confirm-box p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.confirm-sub {
+  margin-top: 10px;
+  opacity: 0.8;
+}
+
+.confirm-actions {
+  margin-top: 30px;
+  display: flex;
+  gap: 15px;
+}
+
+.cancel-btn {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #999;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.3s ease;
+}
+
+.cancel-btn:hover {
+  background: #555;
+}
+
+.confirm-btn {
+  flex: 1;
+  padding: 10px;
+  background: #cfa670;
+  border: none;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.3s ease;
+}
+
+.confirm-btn:hover {
+  background: #e3b87d;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
   }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ===== Premium Popup Overlay ===== */
+.premium-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.3s ease;
+}
+
+/* ===== Popup Card ===== */
+.premium-popup {
+  background: linear-gradient(145deg, #2e2f33, #3c3d42);
+  color: #fff;
+  padding: 40px;
+  width: 90%;
+  max-width: 420px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+  animation: scaleIn 0.35s ease;
+}
+
+.premium-popup h2 {
+  margin-bottom: 15px;
+  font-size: 24px;
+  color: #cfa670;
+}
+
+.premium-popup p {
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Close icon top-right */
+.popup-close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: #cfa670;
+  cursor: pointer;
+}
+
+/* Bottom close button */
+.popup-btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #cfa670;
+  border: none;
+  color: #000;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.popup-btn:hover {
+  background: #fff;
 }

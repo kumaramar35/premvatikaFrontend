@@ -37,19 +37,20 @@
 
 .room-card {
   position: relative;
-  height: 420px;
-  width: 300px;               /* 👈 fixed card width */
-  flex: 0 0 auto;             /* 👈 ek hi line me force */
-  overflow: hidden;
+  width: 300px;
+  height: 420px; /* fixed height properly */
+  flex: 0 0 auto;
   cursor: pointer;
+  border-radius: 10px;
+  overflow: hidden;
 }
 
 .room-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
-
 /* ---------- BASIC (DEFAULT) ---------- */
 .room-basic {
   position: absolute;
@@ -77,9 +78,16 @@
   inset: 0;
   background: rgba(99, 100, 109, 0.95);
   color: #fff;
-  padding: 30px;
+  padding: 25px;
+
+  display: flex;              /* IMPORTANT */
+  flex-direction: column;     /* IMPORTANT */
+  justify-content: space-between; /* pushes button down */
+
   transform: translateY(100%);
   transition: transform 0.5s ease;
+
+  overflow-y: auto;           /* SCROLL FIX */
 }
 
 .room-hover h3 {
@@ -105,13 +113,15 @@
 }
 
 .room-hover button {
-  margin-top: 20px;
+  margin-top: 15px;
+  padding: 10px 0;
+  width: 100%;
   background: none;
-  border: none;
+  border: 1px solid #cfa670;
   color: #fff;
   letter-spacing: 2px;
-  border-bottom: 2px solid #cfa670;
   cursor: pointer;
+  flex-shrink: 0; /* prevents button from shrinking */
 }
 
 /* ---------- HOVER EFFECT ---------- */
@@ -150,4 +160,37 @@
    .room-basic h3 {
     font-size: 20px;
   }
+}
+
+
+.rooms-container {
+  cursor: grab;
+}
+
+.rooms-container.active {
+  cursor: grabbing;
+}
+/* 
+@media (max-width: 768px) {
+
+  .room-hover {
+    position: relative;
+    opacity: 1 !important;
+    transform: none !important;
+    height: auto;
+  }
+
+  .room-basic {
+    display: none;
+  }
+
+  .room-card {
+    height: auto;
+  }
+
+} */
+
+.room-hover button {
+  margin-top: 10px;
+  width: 100%;
 }

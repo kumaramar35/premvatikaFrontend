@@ -15,6 +15,7 @@ import Footer from "./Components/Footer";
 import RoomDetails from "./pages/RoomDetails";
 import ServiceDetails from "./pages/ServiceDetails";
 import BookingPage from "./pages/BookingPage";
+import { useEffect } from "react";
 
 function Layout() {
   const location = useLocation();
@@ -24,6 +25,13 @@ function Layout() {
     location.pathname === "/room-details" ||
     location.pathname === "/service-details" ||
     location.pathname === "/booking";
+
+  useEffect(() => {
+    fetch("https://prem-vatika.onrender.com/health")
+      .then((res) => res.json())
+      .then((data) => console.log("Backend active"))
+      .catch((err) => console.log("Server wake error"));
+  }, []);
 
   return (
     <>

@@ -4,8 +4,9 @@ import "./rooms.css";
 
 const rooms = [
    {
+    roomId: "DLX-101",
     title: "Deluxe Room",
-    price: " 2,000₹",
+    price: "2,000₹",
     img: "8.png",
     aimg: "7-1.png",
     bimg: "7-2.png",
@@ -15,6 +16,7 @@ const rooms = [
     services: "Wifi, Television ,Fridger , hot kettle, Bathroom...",
   },
    {
+    roomId: "DLX-102",
     title: "Deluxe room",
     price: "2,000₹",
     img: "6.png",
@@ -26,6 +28,7 @@ const rooms = [
     services: "Wifi, Televisionn ,Fridger , hot kettle, Bathroom...",
   },
    {
+    roomId: "DLX-103",
     title: "Deluxe Room",
     price: "2,000₹",
     img: "4.png",
@@ -37,6 +40,7 @@ const rooms = [
     services: "Wifi, Television ,Fridger , hot kettle, Bathroom...",
   },
    {
+    roomId: "DLX-104",
     title: "Deluxe Room",
     price: "2,000₹",
     img: "11.png",
@@ -48,6 +52,7 @@ const rooms = [
     services: "Wifi, Television ,Fridger , hot kettle, Bathroom...",
   },
   {
+    roomId: "DLX-105",
     title: "Deluxe Room",
     price: "2,000₹",
     img: "12.png",
@@ -59,6 +64,7 @@ const rooms = [
     services: "Wifi, Television ,Fridger  ,hot kettle, Bathroom...",
   },
   {
+    roomId: "SDLX-101",
     title: "Super Deluxe Room",
     price: "2,300₹",
     img: "5.png",
@@ -71,6 +77,7 @@ const rooms = [
   },
  
   {
+    roomId: "SDLX-102",
     title: "Super Deluxe Room",
     price: "2,300₹",
     img: "9.png",
@@ -82,7 +89,8 @@ const rooms = [
     services: "kit, Wifi, Television ,Hotkettle ,Fridger ,Sofa ,kit ,Bathroom...",
   },
   {
-    title: "Primium Room",
+    roomId: "PRM-101",
+    title: "Premium Room",
     price: "2,800₹",
     img: "13.png",
     aimg: "12-1.png",
@@ -93,7 +101,8 @@ const rooms = [
     services: "kit ,Hotkettle ,Fridger ,hair dryer ,breakfast, Wifi, Television, Bathroom...",
   },
   {
-    title: "Super Primium Room",
+    roomId: "SPRM-101",
+    title: "Super Premium Room",
     price: "3,000₹",
     img: "10.png",
     aimg: "9-1.png",
@@ -104,10 +113,11 @@ const rooms = [
     services: "kit , Breakfast, Wifi, Television, Sofa, Bathroom...",
   },
   {
-    title: "Super Primium Room",
+    roomId: "SPRM-102",
+    title: "Super Premium Room",
     price: "3,000₹",
     img: "7.png",
-    aimg: "6-1.png",
+    aimg: "6-1.jpeg",
     bimg: "6-2.png",
     capacity: "3 Adult+ 1 Children",
     Ac: "Available",
@@ -115,6 +125,7 @@ const rooms = [
     services: "kit, Wifi, Television ,hotkettle, fridger ,hairdryer ,Sofa with tea table, Bathroom...",
   },
   {
+    roomId: "STE-101",
     title: "Suite Room",
     price: "4,500₹",
     img: "2.png",
@@ -126,6 +137,7 @@ const rooms = [
     services: "Kit, Breakfast, hotkettle, hairdryer, fridger ,Wifi, Television, Bathroom...",
   },
   {
+    roomId: "STE-102",
     title: "Suite room",
     price: "5,500₹",
     img: "3.png",
@@ -143,6 +155,7 @@ const Rooms = () => {
   const roomsRef = useRef(null);
 
   useEffect(() => {
+    
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -155,6 +168,75 @@ const Rooms = () => {
     if (roomsRef.current) observer.observe(roomsRef.current);
     return () => observer.disconnect();
   }, []);
+
+//   useEffect(() => {
+//   const container = roomsRef.current;
+
+//   const handleWheel = (e) => {
+//     if (container) {
+//       e.preventDefault();
+//       container.scrollLeft += e.deltaY;
+//     }
+//   };
+
+//   if (container) {
+//     container.addEventListener("wheel", handleWheel, { passive: false });
+//   }
+
+//   return () => {
+//     if (container) {
+//       container.removeEventListener("wheel", handleWheel);
+//     }
+//   };
+// }, []);
+
+
+useEffect(() => {
+  const slider = roomsRef.current;
+  let isDown = false;
+  let startX;
+  let scrollLeft;
+
+  if (!slider) return;
+
+  const handleMouseDown = (e) => {
+    isDown = true;
+    slider.classList.add("active");
+    startX = e.pageX - slider.offsetLeft;
+    scrollLeft = slider.scrollLeft;
+  };
+
+  const handleMouseLeave = () => {
+    isDown = false;
+    slider.classList.remove("active");
+  };
+
+  const handleMouseUp = () => {
+    isDown = false;
+    slider.classList.remove("active");
+  };
+
+  const handleMouseMove = (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - slider.offsetLeft;
+    const walk = (x - startX) * 2; // speed multiplier
+    slider.scrollLeft = scrollLeft - walk;
+  };
+
+  slider.addEventListener("mousedown", handleMouseDown);
+  slider.addEventListener("mouseleave", handleMouseLeave);
+  slider.addEventListener("mouseup", handleMouseUp);
+  slider.addEventListener("mousemove", handleMouseMove);
+
+  return () => {
+    slider.removeEventListener("mousedown", handleMouseDown);
+    slider.removeEventListener("mouseleave", handleMouseLeave);
+    slider.removeEventListener("mouseup", handleMouseUp);
+    slider.removeEventListener("mousemove", handleMouseMove);
+  };
+}, []);
+
 
   return (
     <div id="rooms" className="rooms-container" ref={roomsRef}>
